@@ -9,10 +9,11 @@
 <body class="min-h-screen bg-gray-50 text-gray-800">
     <nav class="border-b bg-white">
         <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-            <a href="/" class="font-semibold">Task Manager</a>
+            <a href="{{ auth()->check() ? route('tasks.index') : '/' }}" class="font-semibold">Task Manager</a>
 
             <div class="flex items-center gap-4 text-sm">
                 @auth
+                    <a href="{{ route('tasks.index') }}" class="hover:underline">Tugas Saya</a>
                     <span>{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
