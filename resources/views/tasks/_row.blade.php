@@ -12,13 +12,17 @@
     </div>
 
     <div class="flex items-center gap-3 text-sm">
-        <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Ubah</a>
+        @can('update', $task)
+            <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Ubah</a>
+        @endcan
 
-        <form method="POST" action="{{ route('tasks.destroy', $task) }}"
-              onsubmit="return confirm('Apakah yakin ingin menghapus?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="text-red-600 hover:underline">Hapus</button>
-        </form>
+        @can('delete', $task)
+            <form method="POST" action="{{ route('tasks.destroy', $task) }}"
+                  onsubmit="return confirm('Apakah yakin ingin menghapus?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="text-red-600 hover:underline">Hapus</button>
+            </form>
+        @endcan
     </div>
 </div>

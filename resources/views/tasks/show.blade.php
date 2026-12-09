@@ -22,7 +22,9 @@
         </dl>
 
         <div class="mt-6 flex gap-4 text-sm">
-            <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Ubah</a>
+            @can('update', $task)
+                <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Ubah</a>
+            @endcan
             <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:underline">Kembali</a>
         </div>
     </div>

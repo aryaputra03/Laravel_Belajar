@@ -31,36 +31,37 @@ class TaskController extends Controller
         return redirect()->route('tasks.index')->with('status', 'Tugas dibuat.');
     }
 
-    public function show(Request $request, Task $task): View
-    {
-        $this->ensureOwner($request, $task);
+    public function show(Task $task): View
+{
+    $this->authorize('view', $task);
 
-        return view('tasks.show', compact('task'));
-    }
+    return view('tasks.show', compact('task'));
+}
 
-    public function edit(Request $request, Task $task): View
-    {
-        $this->ensureOwner($request, $task);
+public function edit(Task $task): View
+{
+    $this->authorize('update', $task);
 
-        return view('tasks.edit', compact('task'));
-    }
+    return view('tasks.edit', compact('task'));
+}
 
-    public function update(UpdateTaskRequest $request, Task $task): RedirectResponse
-    {
-        $this->ensureOwner($request, $task);
+public function update(UpdateTaskRequest $request, Task $task): RedirectResponse
+{
+    $this->authorize('update', $task);
 
-        $task->update($request->validated());
+    $task->update($request->validated());
 
-        return redirect()->route('tasks.index')->with('status', 'Tugas diperbarui.');
-    }
-    public function destroy(Request $request, Task $task): RedirectResponse
-    {
-        $this->ensureOwner($request, $task);
+    return redirect()->route('tasks.index')->with('status', 'Tugas diperbarui.');
+}
 
-        $task->delete();
+public function destroy(Task $task): RedirectResponse
+{
+    $this->authorize('delete', $task);
 
-        return redirect()->route('tasks.index')->with('status', 'Tugas dihapus.');
-    }
+    $task->delete();
+
+    return redirect()->route('tasks.index')->with('status', 'Tugas dihapus.');
+}
 
     // Sementara: diganti Policy di Fase 5
     private function ensureOwner(Request $request, Task $task): void
