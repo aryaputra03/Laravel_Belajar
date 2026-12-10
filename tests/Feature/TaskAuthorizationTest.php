@@ -12,7 +12,9 @@ class TaskAuthorizationTest extends TestCase
     use RefreshDatabase;
 
     private User $owner;
+
     private User $intruder;
+
     private Task $task;
 
     protected function setUp(): void
