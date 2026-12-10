@@ -1,6 +1,7 @@
 <div class="flex items-center justify-between rounded bg-white p-4 shadow">
     <div>
-        <a href="{{ route('tasks.show', $task) }}" class="font-medium hover:underline">
+        <a href="{{ route('tasks.show', $task) }}"
+        class="font-medium hover:underline {{ $task->status === 'done' ? 'text-gray-400 line-through' : '' }}">
             {{ $task->title }}
         </a>
         <div class="mt-1 text-sm text-gray-500">
@@ -13,6 +14,14 @@
 
     <div class="flex items-center gap-3 text-sm">
         @can('update', $task)
+            <form method="POST" action="{{ route('tasks.toggle', $task) }}">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="text-green-700 hover:underline">
+                    {{ $task->status === 'done' ? 'Batalkan selesai' : 'Tandai selesai' }}
+                </button>
+            </form>
+
             <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Ubah</a>
         @endcan
 

@@ -21,4 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::resource('tasks', TaskController::class);
+
+    Route::patch('tasks/{task}/toggle', [TaskController::class, 'toggle'])
+        ->name('tasks.toggle');
 });

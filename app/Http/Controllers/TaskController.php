@@ -14,9 +14,20 @@ class TaskController extends Controller
 {
     public function index(Request $request): View
     {
-        $tasks = $request->user()->tasks()->latest()->get();
+        $filter = $request->query('status');
 
-        return view('tasks.index', compact('tasks'));
+        if (! in_array($filter, ['pending', 'in_progress', 'done'], true)) {
+            $filter = null;
+        }
+
+        $tasks = $request->user()
+            ->tasks()
+            ->status($filter)
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('tasks.index', compact('tasks', 'filter'));
     }
 
     public function create(): View
@@ -61,6 +72,17 @@ public function destroy(Task $task): RedirectResponse
     $task->delete();
 
     return redirect()->route('tasks.index')->with('status', 'Tugas dihapus.');
+}
+
+public function toggle(Task $task): RedirectResponse
+{
+    $this->authorize('update', $task);
+
+    $task->update([
+        'status' => $task->status === 'done' ? 'pending' : 'done',
+    ]);
+
+    return back()->with('status', 'Status tugas diperbarui.');
 }
 
     // Sementara: diganti Policy di Fase 5
